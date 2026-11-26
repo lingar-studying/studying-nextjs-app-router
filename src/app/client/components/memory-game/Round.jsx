@@ -1,7 +1,7 @@
 'use client'
 import React, {useEffect, useMemo, useReducer, useRef, useState} from 'react';
 import {Box, Button} from "@mui/material";
-import {iconsStore, PPR} from "@/app/client/components/memory-game/constant-memory-game";
+import {iconsStore, PPR, TPM} from "@/app/client/components/memory-game/constant-memory-game";
 import useCardList from "@/app/client/components/memory-game/use-card-list";
 import {gameReducer, roundReducer} from "@/app/client/components/memory-game/memory-game-reducers";
 
@@ -10,13 +10,14 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
 
     const length = gridLength * gridLength;
 
-    const [seconds, setSeconds] = useState(5);
+    const [seconds, setSeconds] = useState(TPM);
     const [globalState, dispatch] = useReducer(roundReducer,
         {
             roundRunning: true,
             roundPoints: PPR,
             freeze: false,
-            pointPerQueue: gridLength
+            pointPerQueue: gridLength,
+            queueRunning: true
         }
     );
 
@@ -25,7 +26,8 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
         successQueue: () => dispatch({type: "SUCCESS_CHOICE"}),
         failureQueue: () => dispatch({type: "FAILURE_CHOICE"}),
         startQueue: () => dispatch({type: "START_QUEUE"}),
-        successFinishRound: () => dispatch({type: "SUCCESS_FINISH_ROUND"})
+        successFinishRound: () => dispatch({type: "SUCCESS_FINISH_ROUND"}),
+        finishQueue: ()=>dispatch({type: "FINISH_QUEUE"})
 
 
     }), []);
@@ -44,13 +46,18 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
     useEffect(() => {
 
 
+        if(!globalState.queueRunning){
+            setSeconds(TPM);
+            return ;
+        }
+
         intervalRef.current = setInterval(() => {
             setSeconds(prev => prev - 1);
         }, 1000);
 
 
         return () => clearInterval(intervalRef.current); // ניקוי חובה למניעת זליגת זיכרון
-    }, []);
+    }, [globalState.queueRunning]);
 
     useEffect(() => {
         if (seconds <= 0) {

@@ -75,6 +75,8 @@ const useCardList = (gridLength, clientDispatcher) => {
             snd.play();
             setSelectedCard(card)
         } else {//case of 2nd choice
+
+            clientDispatcher?.finishQueue();//added
             if (selectedCard.iconIndex !== card.iconIndex) {
                 clientDispatcher?.failureQueue();
 

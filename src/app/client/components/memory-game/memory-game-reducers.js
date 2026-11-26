@@ -75,6 +75,10 @@ export const roundReducer = (state, action) => {
             };
         case "FINISH_QUEUE":{
 
+            return {...state,
+                queueRunning: false,
+
+            }
         }
         case "SUCCESS_FINISH_ROUND": {
             console.log("success round");
