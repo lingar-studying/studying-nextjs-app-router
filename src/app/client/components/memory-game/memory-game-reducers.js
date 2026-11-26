@@ -10,7 +10,7 @@ export const gameReducer = (state, action) => {
             return {
                 ...state,
                 roundRunning: true,
-                gridSize: state.gridSize+1
+                gridSize: state.gridSize + 1
 
             };
 
@@ -23,8 +23,8 @@ export const gameReducer = (state, action) => {
         case "ROUND_FINISHED": {
             console.log("finished game");
 
-            const newState = { roundRunning: false};
-            if(action.payload.isSuccess){
+            const newState = {roundRunning: false};
+            if (action.payload.isSuccess) {
                 newState.lastRoundPoints = action.payload.roundPoints;
 
             }
@@ -49,8 +49,10 @@ export const gameReducer = (state, action) => {
         case "ADD_POINTS": {
             console.log("finished game");
 
-            const newState = { gamePoints: state.gamePoints + state.lastRoundPoints,
-            lastRoundPoints: 0};
+            const newState = {
+                gamePoints: state.gamePoints + state.lastRoundPoints,
+                lastRoundPoints: 0
+            };
 
             return {
                 ...state,
@@ -73,7 +75,7 @@ export const roundReducer = (state, action) => {
                 queueRunning: true,
                 freeze: false
             };
-        case "FINISH_QUEUE":{
+        case "FINISH_QUEUE": {
 
             return {...state,
                 queueRunning: false,
@@ -91,7 +93,7 @@ export const roundReducer = (state, action) => {
         }
         case "FAILURE_ROUND": {
             console.log("failure round");
-            return ;
+            return;
         }
         case "SUCCESS_CHOICE": {
             console.log("success CHOICE");
@@ -103,7 +105,7 @@ export const roundReducer = (state, action) => {
 
             return {
                 ...state,
-                roundPoints: state.roundPoints-1,
+                roundPoints: state.roundPoints - 1,
                 freeze: true
             }
         }

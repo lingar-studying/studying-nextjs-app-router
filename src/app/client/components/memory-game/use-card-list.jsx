@@ -107,7 +107,14 @@ const useCardList = (gridLength, clientDispatcher) => {
 
                 console.log("card list = ", updatedList);
                 if (allFlipped) clientDispatcher?.successFinishRound();
-                else clientDispatcher?.startQueue();
+
+
+                else {
+
+                    setTimeout(() => {
+                    clientDispatcher?.startQueue();
+                }, 2000);
+                }
 
 
                 const snd3 = new Audio("data:audio/wav;base64,UklGRlAAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8AAP8A/wD/AP8A/wD/AP8A/////wAAAP8A/wD/AP8A");
