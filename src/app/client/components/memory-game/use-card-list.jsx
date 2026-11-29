@@ -1,13 +1,15 @@
 'use client'
-import {iconsStore} from "@/app/client/components/memory-game/constant-memory-game";
+import {iconsStore, TPM} from "@/app/client/components/memory-game/constant-memory-game";
 import {useEffect, useState} from "react";
 
-const useCardList = (gridLength, clientDispatcher) => {
+const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     //my lovely states:
     const [cardList, setCardList] = useState([]);
 
     const [selectedCard, setSelectedCard] = useState(null);
+
+    const [seconds, setSeconds] = useState(TPM);
     const initCardList = () => {
         let length = (gridLength * gridLength);
         if (length % 2 != 0) {
@@ -58,6 +60,19 @@ const useCardList = (gridLength, clientDispatcher) => {
 
     }
 
+    const resetTimer = ()=>setSeconds(TPM);
+
+
+
+
+    useEffect(()=>{
+
+        const invl = setInterval(()=>{
+            if(queueRunning) setSeconds(updatedSeconds => updatedSeconds-1);
+        }, 1000);
+
+        return ()=> clearInterval(invl);
+    })
     useEffect(() => {
 
         initCardList();
@@ -77,7 +92,7 @@ const useCardList = (gridLength, clientDispatcher) => {
         } else {//case of 2nd choice
             if (selectedCard.iconIndex !== card.iconIndex) {
                 clientDispatcher?.failureQueue();
-
+                resetTimer();
                 const snd2 = new Audio("data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8A/wAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A");
                 snd2.play();
 
@@ -99,13 +114,18 @@ const useCardList = (gridLength, clientDispatcher) => {
                 setSelectedCard(null);
 
                 clientDispatcher?.successQueue();
+                resetTimer();
 
                 //checking if all flipped
                 const allFlipped = updatedList.every(i => i.isFlipped === true);
 
                 console.log("card list = ", updatedList);
                 if (allFlipped) clientDispatcher?.successFinishRound();
-                else clientDispatcher?.startQueue();
+                else
+                {
+                    resetTimer();
+                    clientDispatcher?.startQueue();
+                }
 
 
                 const snd3 = new Audio("data:audio/wav;base64,UklGRlAAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8AAP8A/wD/AP8A/wD/AP8A/////wAAAP8A/wD/AP8A");
@@ -118,7 +138,7 @@ const useCardList = (gridLength, clientDispatcher) => {
     }
 
     //outcome
-    return {cardList, selectCard};
+    return {cardList, selectCard, seconds};
 
 
 }

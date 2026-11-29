@@ -81,17 +81,18 @@ export const roundReducer = (state, action) => {
             return {
                 ...state,
                 roundRunning: false,
-                freeze: false
+                freeze: false,
+                queueRunning: false
             };
 
         }
-        case "FAILURE_ROUND": {
-            console.log("failure round");
-            return ;
+        case "FAILURE_ROUND": {//currently not in use
+            // console.log("failure round");
+            // return ;
         }
         case "SUCCESS_CHOICE": {
             console.log("success CHOICE");
-            return {...state, roundPoints: state.roundPoints + state.pointPerQueue};
+            return {...state, roundPoints: state.roundPoints + state.pointPerQueue, queueRunning: false, freeze: true};
         }
         case "FAILURE_CHOICE": {
 
@@ -100,7 +101,8 @@ export const roundReducer = (state, action) => {
             return {
                 ...state,
                 roundPoints: state.roundPoints-1,
-                freeze: true
+                freeze: true,
+                queueRunning: false
             }
         }
         default:

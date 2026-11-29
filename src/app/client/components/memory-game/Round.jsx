@@ -15,7 +15,8 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
             roundRunning: true,
             roundPoints: PPR,
             freeze: false,
-            pointPerQueue: gridLength
+            pointPerQueue: gridLength,
+            queueRunning: true
         }
     );
 
@@ -30,7 +31,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
     }), []);
 
 
-    const {cardList, selectCard} = useCardList(gridLength, roundDispatcher) || [];
+    const {cardList, selectCard, seconds} = useCardList(gridLength, roundDispatcher, globalState.queueRunning) || [];
 
 
     const freeze = globalState?.freeze;
@@ -58,6 +59,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
         <>
             <Box component={"h3"} textAlign={"center"}> This Round Points: {globalState?.roundPoints}</Box>
             <p>Round of inner: {globalState?.roundRunning+""}</p>
+            <u>Time: {seconds}</u>
             <Box component={"div"} sx={{display: "flex", width: "100%", justifyContent: "center"}}>
                 <Box component={"div"}
                      sx={{
