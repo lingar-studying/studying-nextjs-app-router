@@ -10,7 +10,6 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
 
     const length = gridLength * gridLength;
 
-    const [seconds, setSeconds] = useState(5);
     const [globalState, dispatch] = useReducer(roundReducer,
         {
             roundRunning: true,
@@ -33,32 +32,10 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
 
     const {cardList, selectCard} = useCardList(gridLength, roundDispatcher) || [];
 
-    const intervalRef = useRef(null);
-
 
     const freeze = globalState?.freeze;
 
 
-    //EFFECTS
-
-    useEffect(() => {
-
-
-        intervalRef.current = setInterval(() => {
-            setSeconds(prev => prev - 1);
-        }, 1000);
-
-
-        return () => clearInterval(intervalRef.current); // ניקוי חובה למניעת זליגת זיכרון
-    }, []);
-
-    useEffect(() => {
-        if (seconds <= 0) {
-            // gameDispatch({type: "ROUND_FINISHED"});
-            clearInterval(intervalRef.current);
-            return;
-        }
-    }, [seconds])
 
     useEffect(() => {
         if (globalState?.roundPoints < 0) gameDispatch({type: "FINISH_GAME"});
@@ -80,7 +57,6 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
     return (
         <>
             <Box component={"h3"} textAlign={"center"}> This Round Points: {globalState?.roundPoints}</Box>
-            <Box component={"h4"} textAlign={"center"}> TIME: {seconds}</Box>
             <p>Round of inner: {globalState?.roundRunning+""}</p>
             <Box component={"div"} sx={{display: "flex", width: "100%", justifyContent: "center"}}>
                 <Box component={"div"}
