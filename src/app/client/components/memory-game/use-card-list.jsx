@@ -24,8 +24,8 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
         const sortingArray = Array.from({length: storeSize}, () => Math.random());
 
-        const cardTypes = Array.from({length: storeSize}, (_, i) => i )
-            .sort((a, b) => sortingArray[a ] - sortingArray[b ])
+        const cardTypes = Array.from({length: storeSize}, (_, i) => i)
+            .sort((a, b) => sortingArray[a] - sortingArray[b])
             .slice(0, length / 2);
 
         console.log("card type for " + length + " length:\n" + cardTypes);
@@ -60,19 +60,19 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     }
 
-    const resetTimer = ()=>setSeconds(TPM);
+    const resetTimer = () => setSeconds(TPM);
 
 
-
-
-    useEffect(()=>{
-
-        const invl = setInterval(()=>{
-            if(queueRunning) setSeconds(updatedSeconds => updatedSeconds-1);
+    useEffect(() => {
+        console.log("interval effect")
+        if (!queueRunning) return;
+        const invl = setInterval(() => {
+            console.log("interval")
+            setSeconds(updatedSeconds => updatedSeconds - 1);
         }, 1000);
 
-        return ()=> clearInterval(invl);
-    })
+        return () => clearInterval(invl);
+    }, [queueRunning])
     useEffect(() => {
 
         initCardList();
@@ -81,7 +81,10 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     //functions:
     const selectCard = (card) => {
-        let updatedList = cardList.map(cardItem => cardItem.key === card.key ? {...cardItem, isFlipped: true} : cardItem);
+        let updatedList = cardList.map(cardItem => cardItem.key === card.key ? {
+            ...cardItem,
+            isFlipped: true
+        } : cardItem);
         setCardList(updatedList);
 
         // const indexOf = cardList.findIndex(item => item.key === card.key);
@@ -114,17 +117,17 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
                 setSelectedCard(null);
 
                 clientDispatcher?.successQueue();
-                resetTimer();
 
                 //checking if all flipped
                 const allFlipped = updatedList.every(i => i.isFlipped === true);
 
                 console.log("card list = ", updatedList);
                 if (allFlipped) clientDispatcher?.successFinishRound();
-                else
-                {
-                    resetTimer();
-                    clientDispatcher?.startQueue();
+                else {
+                    setTimeout(() => {
+                        resetTimer();
+                        clientDispatcher?.startQueue();
+                    },2000);
                 }
 
 
