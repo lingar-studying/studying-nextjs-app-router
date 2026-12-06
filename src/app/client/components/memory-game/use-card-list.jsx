@@ -60,6 +60,32 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     }
 
+    //common logic for failure queue
+    const onFailureQueue = () => {
+        clientDispatcher?.failureQueue();
+        resetTimer();
+        const snd2 = new Audio("data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8A/wAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A");
+        snd2.play();
+    }
+
+
+    //in case only one selected or zero
+    const hideOneSelected = () => {
+
+        // I don't want it to happen with delay but immediately
+        //run only if selected card not null
+        if (selectedCard) {
+            setCardList(prev => prev.map(cardItem => cardItem.key === selectedCard.key ? {
+                ...cardItem,
+                isFlipped: false
+            } : cardItem));
+            setSelectedCard(null);
+
+        }
+
+
+        clientDispatcher?.startQueue();
+    }
 
 
     const resetTimer = () => setSeconds(TPM);
@@ -75,14 +101,25 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
         }, 1000);
 
         return () => clearInterval(invl);
-    }, [queueRunning])
+    }, [queueRunning]);
+
+    useEffect(()=>{
+
+        if(seconds<=0){
+            onFailureQueue();
+
+            hideOneSelected();
+        }
+
+    },[seconds]);
+
     useEffect(() => {
 
         initCardList();
     }, [gridLength]);
     console.log("cards item = ", cardList)
 
-    //functions:
+//functions:
     const selectCard = (card) => {
         let updatedList = cardList.map(cardItem => cardItem.key === card.key ? {
             ...cardItem,
@@ -96,14 +133,13 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
             snd.play();
             setSelectedCard(card)
         } else {//case of 2nd choice
+            //case of failure
+
+            onFailureQueue();
             if (selectedCard.iconIndex !== card.iconIndex) {
-                clientDispatcher?.failureQueue();
-                resetTimer();
-                const snd2 = new Audio("data:audio/wav;base64,UklGRlQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YTAAAAAAAP8A/wAAAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8AAP8A");
-                snd2.play();
+
 
                 setTimeout(() => {
-                    console.log("hey ss.... ")
 
                     setCardList(prev => prev.map(cardItem => cardItem.key === card.key || cardItem.key === selectedCard.key ? {
                         ...cardItem,
@@ -114,6 +150,7 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
                     clientDispatcher?.startQueue();
                 }, 2000);
+
             } else {//success case
 
                 // setCardList(prev => prev.map(cardItem => cardItem.key === selectedCard.key ? {...cardItem, isFlipped: true} : cardItem));
@@ -130,7 +167,7 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
                     setTimeout(() => {
                         resetTimer();
                         clientDispatcher?.startQueue();
-                    },1000);
+                    }, 1000);
                 }
 
 
@@ -143,7 +180,7 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     }
 
-    //outcome
+//outcome
     return {cardList, selectCard, seconds};
 
 
