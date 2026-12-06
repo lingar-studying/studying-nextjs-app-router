@@ -60,9 +60,12 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     }
 
+
+
     const resetTimer = () => setSeconds(TPM);
 
 
+    //Effects
     useEffect(() => {
         console.log("interval effect")
         if (!queueRunning) return;
@@ -127,7 +130,7 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
                     setTimeout(() => {
                         resetTimer();
                         clientDispatcher?.startQueue();
-                    },2000);
+                    },1000);
                 }
 
 
