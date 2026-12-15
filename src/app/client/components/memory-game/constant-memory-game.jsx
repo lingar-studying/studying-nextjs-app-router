@@ -117,4 +117,4 @@ export const iconsStore = [
     EventIcon
 ];
 export const PPR = 10;//point per round
-export const TPM = 3//Seconds (time) per move
+export const TPM = 7//Seconds (time) per move

@@ -93,10 +93,8 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
     //Effects
     useEffect(() => {
-        console.log("interval effect")
         if (!queueRunning) return;
         const invl = setInterval(() => {
-            console.log("interval")
             setSeconds(updatedSeconds => updatedSeconds - 1);
         }, 1000);
 
@@ -117,7 +115,6 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
 
         initCardList();
     }, [gridLength]);
-    console.log("cards item = ", cardList)
 
 //functions:
     const selectCard = (card) => {

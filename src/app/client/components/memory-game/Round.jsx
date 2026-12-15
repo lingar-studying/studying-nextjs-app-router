@@ -15,7 +15,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
             roundRunning: true,
             roundPoints: PPR,
             freeze: false,
-            pointPerQueue: 1,
+            pointPerQueue: 2,
             queueRunning: true
         }
     );
