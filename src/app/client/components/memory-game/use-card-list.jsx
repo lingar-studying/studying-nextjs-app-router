@@ -130,10 +130,10 @@ const useCardList = (gridLength, clientDispatcher, queueRunning) => {
             snd.play();
             setSelectedCard(card)
         } else {//case of 2nd choice
-            //case of failure
 
-            onFailureQueue();
+            //case of failure
             if (selectedCard.iconIndex !== card.iconIndex) {
+                onFailureQueue();
 
 
                 setTimeout(() => {
