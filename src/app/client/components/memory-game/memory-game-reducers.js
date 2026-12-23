@@ -12,7 +12,8 @@ export const gameReducer = (state, action) => {
             return {
                 ...state,
                 roundRunning: true,
-                gridSize: state.gridSize+1
+                gridSize: state.gridSize+1,
+                level: state.level+1
 
             };
 

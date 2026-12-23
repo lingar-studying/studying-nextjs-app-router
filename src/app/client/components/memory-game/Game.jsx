@@ -43,7 +43,8 @@ const Game = (props) => {
         roundRunning: false,
         gridSize: 2,
         gamePoints: 0,
-        lastRoundPoints: 0
+        lastRoundPoints: 0,
+        level:0
     });
 
     const [showSuccessMsg, setShowSuccessMsg] = useState(false);
@@ -86,7 +87,7 @@ const Game = (props) => {
             console.log("saving record...");
             const record = {
                 accumulatedPoints: globalState.gamePoints,
-                level: 100,
+                level: globalState.level,
                 gridCount: globalState.gridSize,
                 correctSelections: 0,
                 ownerUserId: loggedUser?._id,
@@ -134,6 +135,7 @@ const Game = (props) => {
 
             <p>round running? {globalState.roundRunning+""}</p>
             <h1>Game Points: {globalState?.gamePoints}</h1>
+            <h2>Level: {globalState?.level}</h2>
 
             {!globalState.roundRunning && globalState.gameRunning && showSuccessMsg &&
             <p>Great You have finished the round with {globalState.lastRoundPoints}.
