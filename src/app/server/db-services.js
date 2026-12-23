@@ -3,7 +3,9 @@ import "./models/User"; // Explicitly register User model
 
 
 const DATABASE_NAME = "NEXTJS_APP_ROUTER";
-const MONGO_URI = "mongodb://lingar:12345678@localhost:27017/" + DATABASE_NAME + "?authSource=admin";
+const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017";
+
+console.log("Mongo URI" , MONGO_URI)
 // const MONGO_URI = "mongodb://localhost:27017/studying-next-app-router"
 let cached = global.mongoose || {conn: null, promise: null};
 
@@ -15,7 +17,7 @@ export const connectDB2 = async () => {
     if (isConnected) return;
 
     try {
-        await mongoose.connect(MONGO_URI, {serverSelectionTimeoutMS: 5000});
+        await mongoose.connect(MONGO_URI, {dbName: DATABASE_NAME, serverSelectionTimeoutMS: 5000});
         isConnected = true;
         // await createInitData();
         console.log("db connected by mongoose 222");
