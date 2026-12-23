@@ -13,7 +13,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
     const [globalState, dispatch] = useReducer(roundReducer,
         {
             roundRunning: true,
-            roundPoints: PPR,
+            roundPoints: 22,
             freeze: false,
             pointPerQueue: 1,
             queueRunning: true
@@ -22,6 +22,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
 
 
     const roundDispatcher = useMemo(() => ({
+        startRound: () => dispatch({type: "START_ROUND", payload: {gridSize: gridLength}}),
         successQueue: () => dispatch({type: "SUCCESS_CHOICE"}),
         failureQueue: () => dispatch({type: "FAILURE_CHOICE"}),
         startQueue: () => dispatch({type: "START_QUEUE"}),
@@ -45,6 +46,7 @@ const Round = ({gridLength, cardLength, gameDispatch}) => {
     useEffect(()=>{
         if(!globalState.roundRunning)  gameDispatch({type:"ROUND_FINISHED",
             payload: {isSuccess: true, roundPoints: globalState?.roundPoints}});
+        else roundDispatcher.startRound();
 
 
     },[globalState.roundRunning])

@@ -1,3 +1,5 @@
+import {getInitRoundPointsV1} from "@/app/client/components/memory-game/various-game-calculations";
+
 export const gameReducer = (state, action) => {
     switch (action.type) {
         case "START_GAME":
@@ -67,6 +69,15 @@ export const gameReducer = (state, action) => {
 
 export const roundReducer = (state, action) => {
     switch (action.type) {
+
+        case "START_ROUND":
+
+            const points =  getInitRoundPointsV1(action.payload.gridSize)
+            return {
+                ...state,
+                roundPoints: points
+
+            };
         case "START_QUEUE":
             return {
                 ...state,
